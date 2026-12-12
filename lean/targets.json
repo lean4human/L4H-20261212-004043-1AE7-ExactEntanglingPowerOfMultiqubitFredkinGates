@@ -24,6 +24,30 @@
           "value": "精确值量化了多控交换门从各方相互分离、各自带有局部辅助系统的输入能够生成多少纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The three-qubit gate is the one-control case and the four-qubit gate is the two-control case. Auxiliary dimension one is permitted. The two trivial cuts are excluded. A zero eigenvalue contributes zero to the entropy.",
+        "correspondence": {
+          "conclusion": "For every allowed qubit count, the paper asks for the exact entangling power. The Lean conclusion requires a candidate value with an attaining cut and input and a universal upper bound. Identifying that value as a function of qubit count is an explicit obligation of the manuscript and solution review.",
+          "correspondence": "The control count plus two indexes the gate family. A complement-basis sum forms the reduced density matrix, and its trace entropy supplies the objective. Membership and the order inequality characterize the unique maximum among all legal entropy values.",
+          "definitions": "A controlled swap permutes the two target basis bits when every control bit is one. Each local auxiliary factor is retained with its physical qubit. The objective is the base-two von Neumann entropy of the reduced state of a pure output.",
+          "hypotheses": "The gate has at least one control and two targets. Each party independently chooses a positive finite auxiliary dimension and a local unit vector. A cut is a nonempty proper subset of the parties, with a qubit and its own auxiliary system on the same side.",
+          "reviewer": "site-review-JDOnngRV76Fl7DyKKqEl-3uwo_bLiTBj2mdfh9c_qcs",
+          "scope": "The general optimization ranges across all nontrivial cuts for every allowed qubit count. Conjecture Twenty-One fixes one cut of the four-qubit gate. The later formal disproof of that cut gives a strict lower bound for the four-qubit entangling power.",
+          "source_statement": "The last sentence of the paragraph following Conjecture Twenty-One in Section Five asks for the entangling power of the general Fredkin gate. The two equivalent optimizations in Definition Four specify this quantity."
+        },
+        "dependencies": "The source uses the pure-state entropy definition in Section Two, Definition Four in Section Three, and the controlled swap definitions in Section Five. Proposition Nine and Appendix A address attainment. The frozen Lean target uses Mathlib finite bases, matrices, and continuous functional calculus.",
+        "domains": "Computational basis bits take two values. Local auxiliaries have independent positive integer dimensions. Inputs have complex amplitudes and unit norm. The objective and the answer values are real.",
+        "evidence": {
+          "audit_sha256": "04d830dac318ea7252fd35610fac6eefe05e9414030bb76e5afb8462adc1df83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a049f5bdf6c71864e567c720f0dc33616eb6d14ca419612d8aca8620a7f74929"
+        },
+        "nonvacuity": "For each positive control count there is a singleton proper cut, and each local input may be a basis state with auxiliary dimension one. An attaining value must come from an allowed cut and product input.",
+        "preparer": "site-publication-151e635f9b3de0edab792dfa4c5cb910af32e0c9",
+        "reviewer": "site-review-JDOnngRV76Fl7DyKKqEl-3uwo_bLiTBj2mdfh9c_qcs",
+        "source_sha256": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f",
+        "target_digest": "061acee3c7d330edf362225e82732c2121ed062efe5e3ca3a09770fd6b5f4c12"
+      },
       "source": {
         "authors": [
           "Xinyu Qiu",
@@ -36,7 +60,7 @@
         "revision": "151e635f9b3de0edab792dfa4c5cb910af32e0c9",
         "sha256": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "061acee3c7d330edf362225e82732c2121ed062efe5e3ca3a09770fd6b5f4c12"
     }
   }

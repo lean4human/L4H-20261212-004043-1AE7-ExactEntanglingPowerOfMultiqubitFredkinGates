@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, let $F_n$ be the Fredkin gate on qubits $A_1,\\ldots,A_n$.",
+      "id": "qubit-count",
+      "lean_fragment": "∃ answer : ℕ → ℝ, ∀ controls : ℕ, 0 < controls →\n    let Party := Fin controls ⊕ Fin 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On a computational basis vector, it swaps the last two bits if the first $n-2$ bits are all one and leaves the vector unchanged otherwise. Extend this action linearly.",
+      "id": "controlled-swap",
+      "lean_fragment": "let routedQubits (bits : Party → Fin 2) : Party → Fin 2 :=\n      if ∀ control : Fin controls, bits (Sum.inl control) = 1 then\n        fun\n          | Sum.inl control => bits (Sum.inl control)\n          | Sum.inr target => bits (Sum.inr (if target = 0 then 1 else 0))\n      else bits",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i\\in[n]$, attach a local auxiliary system $R_i$ of arbitrary positive finite dimension and choose a unit vector $|\\psi_i\\rangle\\in\\mathcal H_{A_i}\\otimes\\mathcal H_{R_i}$.",
+      "id": "admissible-product-inputs",
+      "lean_fragment": "(∀ i, 0 < auxDim i) ∧ (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|\\Phi\\rangle=(F_n\\otimes I_R)\\left(\\bigotimes_{i=1}^n|\\psi_i\\rangle\\right),",
+      "id": "output-amplitudes",
+      "lean_fragment": "let incomingBits := routedQubits (fun i => (basis i).1)\n            ∏ i : Party, ψ i (incomingBits i, (basis i).2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonempty proper subset $L\\subsetneq[n]$, put each $A_iR_i$ on the same side of the cut and write",
+      "id": "admissible-cuts",
+      "lean_fragment": "cut.Nonempty ∧ cut ≠ Finset.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\rho_L=\\operatorname{Tr}_{(A_iR_i)_{i\\notin L}}\\!\\bigl(|\\Phi\\rangle\\langle\\Phi|\\bigr),",
+      "id": "reduced-state",
+      "lean_fragment": "let reduced : Matrix Left Left ℂ := fun x z =>\n            ∑ y : Right, amplitude x y * star (amplitude z y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "S(\\rho_L)=-\\operatorname{Tr}(\\rho_L\\log_2\\rho_L).",
+      "id": "base-two-entropy",
+      "lean_fragment": "value = -(Matrix.trace (rho * CFC.log rho)).re / Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "K_E(F_n)=\\max_{\\varnothing\\subsetneq L\\subsetneq[n]}\\ \n          \\sup_{(R_i,\\,|\\psi_i\\rangle)_{i=1}^n} S(\\rho_L)",
+      "id": "maximum-over-cuts-and-inputs",
+      "lean_fragment": "answer (controls + 2) ∈ values ∧\n      ∀ value ∈ values, value ≤ answer (controls + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "as a function of $n$. The supremum ranges over all the auxiliary dimensions and local unit vectors specified above. Give the exact value for each $n\\ge 3$ and prove that it bounds the entropy across every admissible cut and input and is attained by some admissible cut and input.",
+      "id": "exact-value-obligation",
+      "lean_fragment": "answer (controls + 2) ∈ values ∧\n      ∀ value ∈ values, value ≤ answer (controls + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-151e635f9b3de0edab792dfa4c5cb910af32e0c9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition uses finite bases for the controlled swap and for the reduced output state. At every allowed qubit count the candidate value must be attained by a permitted cut and input and bound every entropy in the optimization. A complete solution must identify the value as a function of qubit count and verify both conditions.",
+      "credit": "Xinyu Qiu, Zhiwei Song and Lin Chen posed the general Fredkin question in their first arXiv version. They determined the three-qubit value and the values for three classes of four-qubit cuts, bounded the remaining class and established a general attainment result. Trureturing later refuted the proposed two-ebit value for the four-qubit cut with one control and one target on each side.",
+      "motivation": "The exact value measures the largest bipartite entanglement that a Fredkin gate can create from initially separate parties, each equipped with a local auxiliary system, as the number of controlling qubits varies.",
+      "statement": "For each integer $n\\ge 3$, let $F_n$ be the Fredkin gate on qubits $A_1,\\ldots,A_n$. On a computational basis vector, it swaps the last two bits if the first $n-2$ bits are all one and leaves the vector unchanged otherwise. Extend this action linearly.\n\nWrite $[n]=\\{1,\\ldots,n\\}$. For each $i\\in[n]$, attach a local auxiliary system $R_i$ of arbitrary positive finite dimension and choose a unit vector $|\\psi_i\\rangle\\in\\mathcal H_{A_i}\\otimes\\mathcal H_{R_i}$. Let\n$$\n|\\Phi\\rangle=(F_n\\otimes I_R)\\left(\\bigotimes_{i=1}^n|\\psi_i\\rangle\\right),\n$$\nwhere $I_R$ is the identity on all auxiliary systems. For each nonempty proper subset $L\\subsetneq[n]$, put each $A_iR_i$ on the same side of the cut and write\n$$\n\\rho_L=\\operatorname{Tr}_{(A_iR_i)_{i\\notin L}}\\!\\bigl(|\\Phi\\rangle\\langle\\Phi|\\bigr),\n\\qquad\nS(\\rho_L)=-\\operatorname{Tr}(\\rho_L\\log_2\\rho_L).\n$$\nThe trace defining $\\rho_L$ is the partial trace over the tensor product of the systems indexed by the complement of $L$. In the entropy formula use $0\\log_2 0=0$.\n\nDetermine the exact value in ebits of\n$$\nK_E(F_n)=\\max_{\\varnothing\\subsetneq L\\subsetneq[n]}\\ \n          \\sup_{(R_i,\\,|\\psi_i\\rangle)_{i=1}^n} S(\\rho_L)\n$$\nas a function of $n$. The supremum ranges over all the auxiliary dimensions and local unit vectors specified above. Give the exact value for each $n\\ge 3$ and prove that it bounds the entropy across every admissible cut and input and is attained by some admissible cut and input.",
+      "title": "Exact entangling power of multiqubit Fredkin gates"
+    },
+    "zh": {
+      "contribution": "Lean 命题在有限基上表示受控交换和约化输出态。对每个允许的量子比特数，候选值须由一个合格切分和输入达到，并且是所有合格输入与切分所产生的纠缠熵的上界。完整解答须给出该值随量子比特数变化的精确表达，并验证两项条件。",
+      "credit": "Xinyu Qiu、Zhiwei Song 与 Lin Chen 在预印本第一版提出一般 Fredkin 门的求值问题。他们求出三量子比特门的精确值和四量子比特门三类切分的值，给出剩余切分类的上下界，并证明一般的可达性结论。Trureturing 随后否证了四量子比特门在两侧各有一个控制比特和一个交换目标的切分上恰好生成两个 ebit 的猜想。",
+      "motivation": "精确值量化了随控制比特数变化的 Fredkin 门，从彼此分离且各自带有局部辅助系统的各方输入中，最多能生成多少跨二分割的纠缠。",
+      "statement": "对每个整数 $n\\ge 3$，设 $F_n$ 是作用于量子比特 $A_1,\\ldots,A_n$ 的 Fredkin 门。在计算基上，若前 $n-2$ 个比特全为一，该门交换最后两个比特，其余计算基向量保持原样。将这一作用线性延拓。\n\n记 $[n]=\\{1,\\ldots,n\\}$。对每个 $i\\in[n]$，引入维数为任意正整数的局部辅助系统 $R_i$，并选取单位向量 $|\\psi_i\\rangle\\in\\mathcal H_{A_i}\\otimes\\mathcal H_{R_i}$。令\n$$\n|\\Phi\\rangle=(F_n\\otimes I_R)\\left(\\bigotimes_{i=1}^n|\\psi_i\\rangle\\right),\n$$\n其中 $I_R$ 是所有辅助系统上的恒等算符。对每个非空真子集 $L\\subsetneq[n]$，将 $A_i$ 与对应的 $R_i$ 放在二分割的同一侧，记\n$$\n\\rho_L=\\operatorname{Tr}_{(A_iR_i)_{i\\notin L}}\\!\\bigl(|\\Phi\\rangle\\langle\\Phi|\\bigr),\n\\qquad\nS(\\rho_L)=-\\operatorname{Tr}(\\rho_L\\log_2\\rho_L).\n$$\n计算 $\\rho_L$ 时，对 $L$ 的补集所对应系统的张量积取偏迹。熵公式采用约定 $0\\log_2 0=0$。\n\n确定下式随 $n$ 变化的精确值，单位为 ebit。\n$$\nK_E(F_n)=\\max_{\\varnothing\\subsetneq L\\subsetneq[n]}\\ \n          \\sup_{(R_i,\\,|\\psi_i\\rangle)_{i=1}^n} S(\\rho_L).\n$$\n上确界遍及上述所有辅助维数和局部单位向量。给出每个 $n\\ge 3$ 的精确值，证明任意合格切分和输入的纠缠熵均不超过该值，并且某个合格切分与输入达到该值。",
+      "title": "多量子比特 Fredkin 门的精确纠缠能力"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-004043-1AE7-ExactEntanglingPowerOfMultiqubitFredkinGates",
+  "review_scope": {
+    "boundary_cases": "The three-qubit gate is the one-control case and the four-qubit gate is the two-control case. Auxiliary dimension one is permitted. The two trivial cuts are excluded. A zero eigenvalue contributes zero to the entropy.",
+    "correspondence": {
+      "conclusion": "For every allowed qubit count, the paper asks for the exact entangling power. The Lean conclusion requires a candidate value with an attaining cut and input and a universal upper bound. Identifying that value as a function of qubit count is an explicit obligation of the manuscript and solution review.",
+      "correspondence": "The control count plus two indexes the gate family. A complement-basis sum forms the reduced density matrix, and its trace entropy supplies the objective. Membership and the order inequality characterize the unique maximum among all legal entropy values.",
+      "definitions": "A controlled swap permutes the two target basis bits when every control bit is one. Each local auxiliary factor is retained with its physical qubit. The objective is the base-two von Neumann entropy of the reduced state of a pure output.",
+      "hypotheses": "The gate has at least one control and two targets. Each party independently chooses a positive finite auxiliary dimension and a local unit vector. A cut is a nonempty proper subset of the parties, with a qubit and its own auxiliary system on the same side.",
+      "reviewer": "site-review-JDOnngRV76Fl7DyKKqEl-3uwo_bLiTBj2mdfh9c_qcs",
+      "scope": "The general optimization ranges across all nontrivial cuts for every allowed qubit count. Conjecture Twenty-One fixes one cut of the four-qubit gate. The later formal disproof of that cut gives a strict lower bound for the four-qubit entangling power.",
+      "source_statement": "The last sentence of the paragraph following Conjecture Twenty-One in Section Five asks for the entangling power of the general Fredkin gate. The two equivalent optimizations in Definition Four specify this quantity."
+    },
+    "dependencies": "The source uses the pure-state entropy definition in Section Two, Definition Four in Section Three, and the controlled swap definitions in Section Five. Proposition Nine and Appendix A address attainment. The frozen Lean target uses Mathlib finite bases, matrices, and continuous functional calculus.",
+    "domains": "Computational basis bits take two values. Local auxiliaries have independent positive integer dimensions. Inputs have complex amplitudes and unit norm. The objective and the answer values are real.",
+    "nonvacuity": "For each positive control count there is a singleton proper cut, and each local input may be a basis state with auxiliary dimension one. An attaining value must come from an allowed cut and product input.",
+    "preparer": "site-publication-151e635f9b3de0edab792dfa4c5cb910af32e0c9",
+    "reviewer": "site-review-JDOnngRV76Fl7DyKKqEl-3uwo_bLiTBj2mdfh9c_qcs",
+    "source_sha256": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f",
+    "target_digest": "061acee3c7d330edf362225e82732c2121ed062efe5e3ca3a09770fd6b5f4c12"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xinyu Qiu",
+      "Zhiwei Song",
+      "Lin Chen"
+    ],
+    "locator": "Section Five, page nine, last sentence of the paragraph following Conjecture Twenty-One. The definition of entangling power is in Section Three, subsection A, page three, Definition Four.\n第五节第九页，猜想二十一之后一段的末句。纠缠能力见第三节甲小节第三页定义四。",
+    "path": "README.md",
+    "prior_credit": "Qiu, Song and Chen determined the three-qubit value, calculated three symmetry classes of cuts for four qubits, and bounded the value for the remaining class. Their attainment result appears in Proposition Nine. Trureturing later exhibited an admissible four-qubit input producing more than two ebits across the remaining class of cuts.\nQiu、Song 与 Chen 确定了三量子比特的值，计算了四量子比特切分的三个对称类型，并给出剩余类型的上下界。原文命题九证明极值可达。Trureturing 随后给出一个合格的四量子比特输入，在剩余类型的切分上生成超过两个 ebit 的纠缠。",
+    "revision": "151e635f9b3de0edab792dfa4c5cb910af32e0c9",
+    "sha256": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f"
+  },
+  "source_digest": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f",
+  "sources": {
+    "README.md": {
+      "sha256": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder CStarAlgebra Matrix MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  ∃ answer : ℕ → ℝ, ∀ controls : ℕ, 0 < controls →\n    let Party := Fin controls ⊕ Fin 2\n    let routedQubits (bits : Party → Fin 2) : Party → Fin 2 :=\n      if ∀ control : Fin controls, bits (Sum.inl control) = 1 then\n        fun\n          | Sum.inl control => bits (Sum.inl control)\n          | Sum.inr target => bits (Sum.inr (if target = 0 then 1 else 0))\n      else bits\n    let values : Set ℝ :=\n      { value | ∃ (cut : Finset Party) (auxDim : Party → ℕ)\n          (ψ : (i : Party) → Fin 2 × Fin (auxDim i) → ℂ),\n          let Left := (i : {i : Party // i ∈ cut}) → Fin 2 × Fin (auxDim i.1)\n          let Right := (i : {i : Party // i ∉ cut}) → Fin 2 × Fin (auxDim i.1)\n          let amplitude (x : Left) (y : Right) : ℂ :=\n            let basis (i : Party) : Fin 2 × Fin (auxDim i) :=\n              if h : i ∈ cut then x ⟨i, h⟩ else y ⟨i, h⟩\n            -- The controlled swap is its own inverse on the physical basis.\n            let incomingBits := routedQubits (fun i => (basis i).1)\n            ∏ i : Party, ψ i (incomingBits i, (basis i).2)\n          let reduced : Matrix Left Left ℂ := fun x z =>\n            ∑ y : Right, amplitude x y * star (amplitude z y)\n          let rho := CStarMatrix.ofMatrix reduced\n          cut.Nonempty ∧ cut ≠ Finset.univ ∧\n          (∀ i, 0 < auxDim i) ∧ (∀ i, star (ψ i) ⬝ᵥ ψ i = 1) ∧\n          value = -(Matrix.trace (rho * CFC.log rho)).re / Real.log 2 }\n    answer (controls + 2) ∈ values ∧\n      ∀ value ∈ values, value ≤ answer (controls + 2)\n",
+    "state": "preparing",
+    "target_digest": "061acee3c7d330edf362225e82732c2121ed062efe5e3ca3a09770fd6b5f4c12"
+  },
+  "target_id": "proposition"
+}

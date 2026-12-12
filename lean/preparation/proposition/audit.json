@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One and two control labels give the three-qubit and four-qubit gates used in the source. The function values below three are unrestricted.",
+      "clause": "qubit-count",
+      "conclusion": "The answer is evaluated at the physical party count obtained from the control count by adding two.",
+      "definitions": "The disjoint sum of the control and target label types contains exactly the number of controls plus two physical parties.",
+      "dependencies": "Section Five supplies the three-qubit and four-qubit bases of the gate convention. The finite sum type is a relabeling of those parties.",
+      "hypotheses": "Positivity of the control count translates the manuscript condition of at least three physical qubits, since the target label type always has two elements.",
+      "nonvacuity": "For every permitted count the label type has enough elements to admit a proper nonempty subset of parties.",
+      "quantifiers": "One real-valued candidate function is quantified before all positive natural control counts. Each count imposes its own maximality condition.",
+      "scope_and_credit": "The general gate-family question at the end of the paragraph after Conjecture Twenty-One is attributed to Qiu, Song and Chen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the target bits agree, swapping their positions returns the same string. A single zero control selects the identity branch.",
+      "clause": "controlled-swap",
+      "conclusion": "The controlled branch reverses the positions of the two target bits. The other branch returns the complete input bit assignment.",
+      "definitions": "The two target values of the target-label type are exchanged as coordinates of the basis string. Each control coordinate is preserved.",
+      "dependencies": "Equation Nineteen gives the one-control rule and the page-nine expression for the four-qubit Fredkin gate gives the two-control rule.",
+      "hypotheses": "Both branches apply to binary physical basis coordinates. The condition for the swap branch is that each control bit equals one.",
+      "nonvacuity": "With positive controls there are basis assignments that enter each branch. Distinct target bits exhibit the exchange on the swap branch.",
+      "quantifiers": "The routing acts on every assignment of computational basis bits. Its swap condition quantifies over all control labels.",
+      "scope_and_credit": "This routing extends the gate convention in Section Five. The source uses the Fredkin letter for its explicitly defined three-qubit and four-qubit gates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Auxiliary dimension one includes an effectively trivial auxiliary. A local vector can entangle its qubit with its own auxiliary for larger dimensions.",
+      "clause": "admissible-product-inputs",
+      "conclusion": "The product of the local amplitudes is the coefficient of the fully separable input across the enlarged parties.",
+      "definitions": "Each local vector is a complex amplitude function indexed by a physical bit and a basis element of its own auxiliary space.",
+      "dependencies": "Definition Four uses the tensor product of local pure states and places each auxiliary with the corresponding physical system.",
+      "hypotheses": "Every auxiliary dimension is positive. The conjugate dot product of each vector with itself equals one.",
+      "nonvacuity": "Choosing one-dimensional auxiliaries and a physical basis vector at each party gives a normalized input for every allowed gate.",
+      "quantifiers": "For each entropy in the feasible set the witnesses include one independently chosen auxiliary dimension and one input vector per party.",
+      "scope_and_credit": "The admissible set is the ordinary entangling-power domain from Definition Four. The assisted-power question in Definition Five has a different input domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the identity branch all physical and auxiliary coordinates agree with the input coordinates. On the swap branch only the two physical target coordinates are exchanged.",
+      "clause": "output-amplitudes",
+      "conclusion": "The finite product of the selected local amplitudes is the output amplitude of the Fredkin gate tensored with the auxiliary identity.",
+      "definitions": "The input bit assignment is recovered by applying the same routing to the output assignment because the controlled swap is an involution.",
+      "dependencies": "The construction combines the gate action from Section Five with the product-input expression of Definition Four.",
+      "hypotheses": "The controls are preserved by routing and each local amplitude uses the auxiliary coordinate of the corresponding party.",
+      "nonvacuity": "The output indexing ranges over the product of the two cut bases and covers each basis assignment of the enlarged system.",
+      "quantifiers": "Each pair of output basis indices specifies the coordinates of all physical qubits and all local auxiliaries.",
+      "scope_and_credit": "The mathematical action is the physical controlled swap used by Qiu, Song and Chen, with local auxiliaries retained in the output.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton sides are included, and swapping the two sides is allowed. The empty and full subsets are excluded.",
+      "clause": "admissible-cuts",
+      "conclusion": "Each permissible cut gives a decomposition of the complete output basis into a pair of subsystem bases.",
+      "definitions": "The two basis index types are dependent products over the chosen subset and its complement. Each factor includes one physical bit and its associated auxiliary.",
+      "dependencies": "Definition Four uses all nonempty proper subsets of the enlarged parties. Keeping both orientations covers the source optimization directly.",
+      "hypotheses": "The cut has at least one party and differs from the whole finite set. Its complementary side therefore has at least one party as well.",
+      "nonvacuity": "Since at least three parties are present, any one party defines a singleton cut with a nonempty complement.",
+      "quantifiers": "The entropy set ranges over every finite subset of the party labels satisfying the two explicit cut predicates.",
+      "scope_and_credit": "Conjecture Twenty-One concerns a single cut class of the four-qubit gate. The general question retains all cut classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank deficiency is allowed. Taking the other side would yield the same entanglement entropy because the whole output is pure.",
+      "clause": "reduced-state",
+      "conclusion": "The free row and column indices belong to the chosen side, so the matrix is the density operator on that side.",
+      "definitions": "The entry is an amplitude times a conjugated amplitude, summed at the same right index. This is the complementary partial trace of the pure output projector.",
+      "dependencies": "Section Two defines the entanglement of a pure state through the reduced density matrix on either one of the two sides.",
+      "hypotheses": "The output comes from unit local inputs and a basis permutation. The reduced matrix is a Gram matrix with trace one.",
+      "nonvacuity": "For legal positive auxiliary dimensions the complementary basis is finite and nonempty, so the trace sum is over a legitimate subsystem basis.",
+      "quantifiers": "For every admissible output and all two left-basis indices the matrix entry sums over every complementary basis index.",
+      "scope_and_credit": "The component formula implements the paper's reduced state for the entropy in Definition Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues contribute zero to the trace product. An eigenvalue of one also contributes zero because its logarithm is zero.",
+      "clause": "base-two-entropy",
+      "conclusion": "Taking the real part retains the real entropy and the leading minus sign gives the usual nonnegative von Neumann entropy.",
+      "definitions": "The spectral matrix logarithm is the natural logarithm on positive eigenvalues. Dividing the negative trace of its product with the state by the natural logarithm of two gives entropy in ebits.",
+      "dependencies": "Section Two defines the objective as von Neumann entropy. Mathlib supplies matrix trace and the spectral calculus used by the target.",
+      "hypotheses": "The reduced matrix is positive semidefinite with trace one, so its eigenvalues lie between zero and one. The entropy trace is real.",
+      "nonvacuity": "A computational basis product input produces a basis product output, whose reduced pure state gives zero entropy.",
+      "quantifiers": "One real entropy value is assigned to each admissible choice of cut, auxiliary dimensions and local unit vectors.",
+      "scope_and_credit": "The objective agrees with the ebit scale in Proposition Twenty and the four-qubit computations in Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Complementary cut orientations can yield the same entropies. Including both cannot change the greatest value.",
+      "clause": "maximum-over-cuts-and-inputs",
+      "conclusion": "An attained common upper bound equals the supremum over all feasible choices, hence the maximum of the cutwise suprema.",
+      "definitions": "A real value is a greatest element of this set exactly when it is a member and bounds every member from above.",
+      "dependencies": "Definition Four gives the two orders of optimization over cuts and inputs. Proposition Nine and Appendix A concern attainment of the supremum.",
+      "hypotheses": "Membership ranges over the same positive auxiliary dimensions and unit product states used in the supremum in Definition Four.",
+      "nonvacuity": "There is a legal cut and a legal basis product input for each gate size, and a claimed maximum must itself have a legal witness.",
+      "quantifiers": "For a fixed gate size the feasible set contains the entropies of all nontrivial cuts and all local input choices. Each membership witness specifies a cut and input.",
+      "scope_and_credit": "The combined feasible set implements Definition Four for the general Fredkin question. The four-qubit disproof contributes a lower bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first required value is for three qubits. The range also includes four qubits and every larger size.",
+      "clause": "exact-value-obligation",
+      "conclusion": "The Lean conclusion characterizes the value by attainment and a universal upper bound. The manuscript requires that a solution supply the exact value as a function of qubit count.",
+      "definitions": "The first final conjunct is actual membership in the feasible set. The second gives an upper bound for each member with the inequality pointing toward the candidate.",
+      "dependencies": "The source's Proposition Nine supports attainment. A complete evaluation additionally needs an identified expression and proofs of its attainment and upper bound.",
+      "hypotheses": "For each gate size both conjuncts refer to the same gate and the same set of allowable cut and input entropies.",
+      "nonvacuity": "Greatest values are unique because each is feasible and bounded above by the other. General attainment by itself can supply an existential witness without evaluating it.",
+      "quantifiers": "The proposition existentially binds a single real-valued function and requires maximality of its value at every allowed qubit count.",
+      "scope_and_credit": "Qiu, Song and Chen posed the general evaluation. The fixed Trureturing declaration resolves their separate four-qubit conjecture and supplies a strict lower bound for this evaluation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a049f5bdf6c71864e567c720f0dc33616eb6d14ca419612d8aca8620a7f74929",
+  "repository": "lean4human/L4H-20261212-004043-1AE7-ExactEntanglingPowerOfMultiqubitFredkinGates",
+  "reviewer_operation": "site-review-JDOnngRV76Fl7DyKKqEl-3uwo_bLiTBj2mdfh9c_qcs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of the paragraph following Conjecture Twenty-One poses the general Fredkin entangling-power question. The frozen manuscript retains the ordinary entangling-power definition, every admissible cut, the product-input and auxiliary hypotheses, and the base-two entropy. The Lean proposition characterizes a greatest feasible value by membership and a universal upper bound for each allowed qubit count. The manuscript expressly requires the exact value as a function of that count, so supplying only an existence argument would leave the requested evaluation unanswered. The source's four-qubit fixed-cut conjecture has its own original wording and its own formal disproof.",
+  "source_digest": "6fe5c148588f2de3d72195d53399ca6d5497f901e7d68175949958cf6795478f",
+  "target_id": "proposition"
+}

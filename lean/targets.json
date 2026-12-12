@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-004043-1AE7-ExactEntanglingPowerOfMultiqubitFredkinGates",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 3$, let $F_n$ be the Fredkin gate on qubits $A_1,\\ldots,A_n$. On a computational basis vector, it swaps the last two bits if the first $n-2$ bits are all one and leaves the vector unchanged otherwise. Extend this action linearly.\n\nWrite $[n]=\\{1,\\ldots,n\\}$. For each $i\\in[n]$, attach a local auxiliary system $R_i$ of arbitrary positive finite dimension and choose a unit vector $|\\psi_i\\rangle\\in\\mathcal H_{A_i}\\otimes\\mathcal H_{R_i}$. Let\n$\n|\\Phi\\rangle=(F_n\\otimes I_R)\\left(\\bigotimes_{i=1}^n|\\psi_i\\rangle\\right),\n$\nwhere $I_R$ is the identity on all auxiliary systems. For each nonempty proper subset $L\\subsetneq[n]$, put each $A_iR_i$ on the same side of the cut and write\n$\n\\rho_L=\\operatorname{Tr}_{(A_iR_i)_{i\\notin L}}\\!\\bigl(|\\Phi\\rangle\\langle\\Phi|\\bigr),\n\\qquad\nS(\\rho_L)=-\\operatorname{Tr}(\\rho_L\\log_2\\rho_L).\n$\nThe trace defining $\\rho_L$ is the partial trace over the tensor product of the systems indexed by the complement of $L$. In the entropy formula use $0\\log_2 0=0$.\n\nDetermine the exact value in ebits of\n$\nK_E(F_n)=\\max_{\\varnothing\\subsetneq L\\subsetneq[n]}\\ \n          \\sup_{(R_i,\\,|\\psi_i\\rangle)_{i=1}^n} S(\\rho_L)\n$\nas a function of $n$. The supremum ranges over all the auxiliary dimensions and local unit vectors specified above. Give the exact value for each $n\\ge 3$ and prove that it bounds the entropy across every admissible cut and input and is attained by some admissible cut and input.",
+          "title": "Exact entangling power of multiqubit Fredkin gates",
+          "value": "The exact values quantify how much entanglement a multiqubit controlled swap can create from initially separate parties with local auxiliary systems."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 3$，设 $F_n$ 是作用于量子比特 $A_1,\\ldots,A_n$ 的 Fredkin 门。在计算基上，若前 $n-2$ 个比特全为一，该门交换最后两个比特，其余计算基向量保持原样。将这一作用线性延拓。\n\n记 $[n]=\\{1,\\ldots,n\\}$。对每个 $i\\in[n]$，引入维数为任意正整数的局部辅助系统 $R_i$，并选取单位向量 $|\\psi_i\\rangle\\in\\mathcal H_{A_i}\\otimes\\mathcal H_{R_i}$。令\n$\n|\\Phi\\rangle=(F_n\\otimes I_R)\\left(\\bigotimes_{i=1}^n|\\psi_i\\rangle\\right),\n$\n其中 $I_R$ 是所有辅助系统上的恒等算符。对每个非空真子集 $L\\subsetneq[n]$，将 $A_i$ 与对应的 $R_i$ 放在二分割的同一侧，记\n$\n\\rho_L=\\operatorname{Tr}_{(A_iR_i)_{i\\notin L}}\\!\\bigl(|\\Phi\\rangle\\langle\\Phi|\\bigr),\n\\qquad\nS(\\rho_L)=-\\operatorname{Tr}(\\rho_L\\log_2\\rho_L).\n$\n计算 $\\rho_L$ 时，对 $L$ 的补集所对应系统的张量积取偏迹。熵公式采用约定 $0\\log_2 0=0$。\n\n确定下式随 $n$ 变化的精确值，单位为 ebit。\n$\nK_E(F_n)=\\max_{\\varnothing\\subsetneq L\\subsetneq[n]}\\ \n          \\sup_{(R_i,\\,|\\psi_i\\rangle)_{i=1}^n} S(\\rho_L).\n$\n上确界遍及上述所有辅助维数和局部单位向量。给出每个 $n\\ge 3$ 的精确值，证明任意合格切分和输入的纠缠熵均不超过该值，并且某个合格切分与输入达到该值。",
+          "title": "多量子比特 Fredkin 门的精确纠缠能力",
+          "value": "精确值量化了多控交换门从各方相互分离、各自带有局部辅助系统的输入能够生成多少纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xinyu Qiu",
+          "Zhiwei Song",
+          "Lin Chen"
+        ],
+        "locator": "Section Five, page nine, last sentence of the paragraph following Conjecture Twenty-One. The definition of entangling power is in Section Three, subsection A, page three, Definition Four.\n第五节第九页，猜想二十一之后一段的末句。纠缠能力见第三节甲小节第三页定义四。",
+        "path": "README.md",
+        "prior_credit": "Qiu, Song and Chen determined the three-qubit value, calculated three symmetry classes of cuts for four qubits, and bounded the value for the remaining class. Their attainment result appears in Proposition Nine. Trureturing later exhibited an admissible four-qubit input producing more than two ebits across the remaining class of cuts.\nQiu、Song 与 Chen 确定了三量子比特的值，计算了四量子比特切分的三个对称类型，并给出剩余类型的上下界。原文命题九证明极值可达。Trureturing 随后给出一个合格的四量子比特输入，在剩余类型的切分上生成超过两个 ebit 的纠缠。",
+        "revision": "860e1cadfe925352d03c4300f5827eefe7e3704d",
+        "sha256": "112fe3e01bd8d8604923e50e967cc73a91eb8f1e9164b165aa048700963574ac"
+      },
+      "state": "preparing",
+      "target_digest": "061acee3c7d330edf362225e82732c2121ed062efe5e3ca3a09770fd6b5f4c12"
+    }
+  }
 }
